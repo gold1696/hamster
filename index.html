@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teddy Day 🧸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #e6f2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      color: #444;
+      text-align: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    .screen {
+      display: none;
+      max-width: 90%;
+      animation: fade 0.6s ease;
+      z-index: 2;
+    }
+    .screen.active {
+      display: block;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 25px;
+      background: #ff85a2;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.08);
+    }
+    .hug-btn {
+      background: #ff6f91;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .teddies {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .teddies img {
+      width: 120px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .teddies img:hover {
+      transform: scale(1.1);
+    }
+    img.main-gif {
+      width: 180px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hug-text {
+      font-size: 1.1rem;
+      color: #ff4f7b;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Floating hearts container -->
+<div id="hearts"></div>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+  <img class="main-gif" src="https://media.giphy.com/media/l0MYyDa8S9ghzNebm/giphy.gif">
+  <h1>Hey you 🧸</h1>
+  <p>It’s Teddy Day…<br>I made something tiny and cute for you 💙</p>
+  <button onclick="nextScreen(2)">Start</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2">
+  <h1>Find your teddy 👀</h1>
+  <p>One of these is actually me.<br>Choose wisely 😌</p>
+  <div class="teddies">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" onclick="wrong()">
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" onclick="wrong()">
+    <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif" onclick="correct()">
+  </div>
+</div>
+
+<!-- Wrong -->
+<div class="screen" id="screenWrong">
+  <img class="main-gif" src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+  <h1>Hmm… nope 😌</h1>
+  <p>Close, but not *your* teddy.</p>
+  <button onclick="nextScreen(2)">Try again</button>
+</div>
+
+<!-- Correct -->
+<div class="screen" id="screenCorrect">
+  <img class="main-gif" src="https://media.giphy.com/media/9d3LQ6TdV2Flo8ODTU/giphy.gif">
+  <h1>You found me 🧸</h1>
+  <p>
+    Comfort ✔️<br>
+    Warmth ✔️<br>
+    Someone who misses you a lot ✔️
+  </p>
+  <button onclick="nextScreen(5)">Continue</button>
+</div>
+
+<!-- Final -->
+<div class="screen" id="screen5">
+  <img class="main-gif" src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif">
+  <h1>Happy Teddy Day 💕</h1>
+  <p>
+    Until I can hug you for real,<br>
+    let me be your teddy from far away 🧸
+  </p>
+  <button class="hug-btn" onclick="sendHug()">🤗 Send Hug</button>
+  <div class="hug-text" id="hugText">Hug received 💙<br>I’m not letting go.</div>
+</div>
+
+<script>
+  function nextScreen(n) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen" + n).classList.add("active");
+  }
+  function wrong() {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screenWrong").classList.add("active");
+  }
+  function correct() {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screenCorrect").classList.add("active");
+  }
+
+  function sendHug() {
+    document.getElementById("hugText").style.display = "block";
+    for (let i = 0; i < 15; i++) {
+      createHeart();
+    }
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+
+  // Continuous floating hearts
+  setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
